@@ -29,13 +29,13 @@ If the file already has a rule about how to reply, say so, quote it, and offer t
 Ask both in one message. Give each a default so the user can answer "defaults".
 
 1. **What should the first line tell you?** Default: one bold sentence that says where the work stands and anything the agent needs from you.
-2. **What should follow it?** Default: three short groups, in this order, each left out when empty: what was done, what the agent needs from you, what is next.
+2. **What should follow it?** Default: three short groups, in this order, each left out when empty, with one-line bullets: what was done, what the agent needs from you, what is next.
 
-Offer one optional extra: a length limit (for example, bullets of one line each).
+When the user answers "defaults", write exactly the default rule shown in step 3.
 
 ### Step 3: Show the rule and wait
 
-Write the rule in plain sentences, at most five lines, under a `## How to reply to me` heading. Show it as the exact text that will be added, and where. Then stop and wait for a yes.
+Write the rule in plain sentences, at most five lines, under a `## How to reply to me` heading. Place it at the top level of the file or under a general section, never under a heading about one project. Show it as the exact text that will be added, and where. Then stop and wait for a yes.
 
 The default rule, when the user takes both defaults:
 
@@ -53,7 +53,7 @@ After the yes, add the rule to the file (create the file if it is missing). Do n
 
 Then tell the user:
 
-- The rule loads when a session starts, so it does not apply to this session.
+- The rule loads when a session starts, so their own sessions use it from the next one. This reply may already look like the rule, because you just wrote it.
 - To check it, start a new session, ask for any small change, and read the first line of the reply.
 - To remove it, delete those lines from the file.
 

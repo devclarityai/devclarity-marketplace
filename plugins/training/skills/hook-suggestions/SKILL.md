@@ -24,7 +24,7 @@ Look for what a hook could guard or check. Read, do not run anything slow.
 
 - **Files the agent should not edit.** `.env` files, secrets and credentials, database migrations, generated code, lockfiles, vendored code, CI and deploy config.
 - **Checks the repo already has.** The lint, format, type check and test commands, from the context files (`CLAUDE.md`, `AGENTS.md`), the package scripts, the Makefile and the CI config. Note how long each is likely to take.
-- **Rules written down but not enforced.** Lines in the context files that say "never" or "always", which nothing checks today.
+- **Rules written down but not enforced.** Lines in the context files that say "never" or "always", which nothing checks today. A rule in the user's own instructions counts. Say which file each rule came from, the repo's or the user's own.
 - **Hooks already present** in `.claude/settings.json` and `.claude/settings.local.json`. Do not suggest one that exists.
 - **The platform.** Hook commands are shell commands. On Windows without Git Bash, write the command for PowerShell, or as a small script file the hook calls.
 
@@ -55,12 +55,15 @@ Check that `.claude/settings.local.json` is ignored by git. If it is not, say so
 
 Then tell the user:
 
-- **To test it**, start a new session. For a guard, ask the agent to change a guarded file and check that it refuses and says why. For a check, break the check on purpose (for a linter, two spaces at the end of a line), ask for an unrelated small change, and watch the agent get sent back to fix it. A passing check shows nothing.
+- **To test it**, start a new session. For a guard, ask the agent to change a guarded file and check that it refuses and says why. For a check, break the check on purpose (for a linter, two spaces at the end of a line), ask for an unrelated small change, and watch the agent get sent back to fix it. A passing check shows nothing. Afterward, fix or revert the line you broke. A check before done runs in every session in this repo, so a leftover failure pulls the next session into fixing it first.
 - **To remove it**, delete the hook's block from the file, or delete the file if the hook is all it holds.
 - **What to bring to the team**, if this hook would help every agent on the repo.
+- **To add another**, run `/training:hook-suggestions` again in a new session.
+
+The file applies to this repo on this machine only. Do not say it reaches other repos.
 
 ## Rules
 
 - Write nothing before the user says yes.
-- One hook per run, in `.claude/settings.local.json` only.
+- One hook per run, in `.claude/settings.local.json` only. If the user asks for a second, finish this one and tell them to start a new run.
 - A hook that takes more than a few seconds, or fails on code the agent did not touch, gets turned off. Suggest only hooks the user will keep.

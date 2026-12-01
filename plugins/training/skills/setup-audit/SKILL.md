@@ -47,14 +47,14 @@ A long item can hold both kinds. Split it by line.
 
 Keep the report short enough to read in two minutes.
 
-1. One line of totals: how many items, and how many of each kind.
+1. One line of totals: how many items, and how many of each kind. The counts must add up, and the table must have one row for each Team and Company item counted.
 2. A table of the **Team** and **Company** items only: the item, where it lives today, where it should live in the repo (`CLAUDE.md`, a nested context file, `.claude/skills/`, `.claude/settings.json` for a hook), and one line on why.
-3. For the single most useful **Team** item, the draft change: the exact text or file that would go in the repo, ready for a PR.
+3. For the single most useful **Team** item, the draft change: the exact text that would go in the repo, ready for a PR. Prefer a line for a context file over a hook, and keep the draft under 15 lines. If it is a hook, show only the new block.
 4. One line naming anything you could not read.
 
 Do not list the personal items one by one. Give the count.
 
-End by asking which item the user wants to bring to their team. Do not make the change in this run. Moving something into a shared repo is a change the team reviews.
+End by asking which item the user wants to bring to their team. Do not make the change in this run, and do not offer to make it or to open a branch. Moving something into a shared repo is a separate change the team reviews.
 
 ## Rules
 
